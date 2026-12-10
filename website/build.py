@@ -419,8 +419,13 @@ class Site:
         t = self.langs[code]["imprint"]
         lines = "<br>".join(esc(x) for x in [im["name"], *im.get("address", [])])
         body = f"<p>{esc(t['intro'])}</p>\n<address>{lines}</address>\n"
+        reach = []
         if im.get("email"):
-            body += f"<h2>{esc(t['contact'])}</h2>\n<p><a href=\"mailto:{esc(im['email'])}\">{esc(im['email'])}</a></p>\n"
+            reach.append(f"<a href=\"mailto:{esc(im['email'])}\">{esc(im['email'])}</a>")
+        if im.get("contact_form"):
+            reach.append(f"<a href=\"{esc(im['contact_form'])}\" rel=\"noopener\">{esc(t['contact_form'])}</a>")
+        if reach:
+            body += f"<h2>{esc(t['contact'])}</h2>\n<p>{'<br>'.join(reach)}</p>\n"
         body += f"<h2>{esc(t['responsible'])}</h2>\n<p>{lines}</p>\n"
         self.plain(code, "imprint", t["title"], body)
 
